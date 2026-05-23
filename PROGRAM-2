@@ -1,0 +1,109 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+struct Patient
+{
+    int id;
+    char name[50];
+    char treatment[30];
+    struct Patient *next;
+};
+struct Patient *head = NULL;
+void add_Patient()
+{
+    struct Patient *newPatient;
+    struct Patient *temp;
+    newPatient = (struct Patient*)malloc(sizeof(struct Patient));
+    printf("Patient ID : ");
+    scanf("%d",&newPatient->id);
+    printf(" Patient Name : ");
+    scanf("%s",newPatient->name);
+    printf("Enter Treatment Status : ");
+    scanf("%s",newPatient->treatment);
+    newPatient->next = NULL;
+    if(head == NULL)
+    {
+        head = newPatient;
+    }
+    else
+    {
+        temp = head;
+        while(temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->next = newPatient;
+    }
+    printf("Patient details added successfully\n");
+}
+void update_Treatment()
+{
+    int id;
+    char status[30];
+    struct Patient *temp = head;
+    printf(" Patient ID to update : ");
+    scanf("%d",&id);
+    while(temp != NULL)
+    {
+        if(temp->id == id)
+        {
+            printf(" New Treatment Status : ");
+            scanf("%s",status);
+            strcpy(temp->treatment,status);
+            printf("Treatment status updated successfully\n");
+            return;
+        }
+        temp = temp->next;
+    }
+    printf("No patient found\n");
+}
+void display_Patients()
+{
+    struct Patient *temp;
+    if(head == NULL)
+    {
+        printf("No patient records available\n");
+        return;
+    }
+    temp = head;
+    while(temp != NULL)
+   {
+        printf("Patient ID: %d\n",temp->id);
+        printf("Patient Name: %s\n",temp->name);
+        printf("Treatment Status : %s\n",temp->treatment);
+        temp = temp->next;
+    }
+}
+int main()
+{
+    int choice;
+    while(1)
+    {
+        printf("1. Add Patient\n");
+        printf("2. Update Treatment Status\n");
+        printf("3. Display Patient details\n");
+        printf("4. Exit\n");
+
+        printf("Enter Your Choice : ");
+        scanf("%d",&choice);
+
+        switch(choice)
+        {
+            case 1:
+                add_Patient();
+                break;
+            case 2:
+                update_Treatment();
+                break;
+            case 3:
+                display_Patients();
+                break;
+            case 4:
+                printf("Exit\n");
+                exit(0);
+            default:
+                printf("Invalid Choice\n");
+        }
+    }
+    return 0;
+}
